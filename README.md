@@ -14,6 +14,11 @@
 
 ## Add it to your profile
 
+**[Add my city →](https://addydx.github.io/rooftop-run/)** Type your user, press the button and confirm the file on GitHub. The city appears at the end of your README in about a minute.
+
+<details>
+<summary>I'd rather do it by hand</summary>
+
 **1.** In your profile repository (the one named like your user), create `.github/workflows/city.yml`:
 
 ```yaml
@@ -49,6 +54,8 @@ jobs:
 
 The link helps other people find the project. Remove it if you prefer.
 
+</details>
+
 ## Options
 
 | Option | What it does | Default |
@@ -56,6 +63,7 @@ The link helps other people find the project. Remove it if you prefer.
 | `mascot` | Emoji that runs across the roofs | 🦁 |
 | `language` | Language of the caption: `en` or `es` | `en` |
 | `user` | GitHub user to draw | Owner of the repository |
+| `readme` | With `true`, adds the city at the end of your README, only once | `false` |
 | `branch` | Branch where the images are published | `rooftop-run` |
 
 ```yaml
