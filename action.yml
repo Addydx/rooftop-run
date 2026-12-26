@@ -1,0 +1,42 @@
+name: Rooftop Run
+description: Turn your GitHub contributions into an animated city with a runner jumping from roof to roof
+author: Addydx
+branding:
+  icon: sunrise
+  color: purple
+
+inputs:
+  user:
+    description: GitHub user to draw
+    default: ${{ github.repository_owner }}
+  mascot:
+    description: Emoji that runs across the roofs
+    default: 🦁
+  language:
+    description: Language of the caption (en or es)
+    default: en
+  branch:
+    description: Branch where the images are published. Its content is replaced on every run
+    default: rooftop-run
+  token:
+    description: Token used to read the contributions and push the branch
+    default: ${{ github.token }}
+
+runs:
+  using: composite
+  steps:
+    - name: Draw the city
+      shell: bash
+      env:
+        GITHUB_TOKEN: ${{ inputs.token }}
+        MASCOT: ${{ inputs.mascot }}
+        LANGUAGE_CODE: ${{ inputs.language }}
+        CITY_USER: ${{ inputs.user }}
+      run: node "$GITHUB_ACTION_PATH/src/main.mjs" "$CITY_USER" "$RUNNER_TEMP/rooftop-run"
+
+    - name: Publish the images
+      shell: bash
+      env:
+        GITHUB_TOKEN: ${{ inputs.token }}
+        BRANCH: ${{ inputs.branch }}
+      run: bash "$GITHUB_ACTION_PATH/src/publish.sh" "$RUNNER_TEMP/rooftop-run"
